@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asik Berkolase dengan Bahan Alami - Kelas 4 SD</title>
+  <!-- Google Fonts ramah anak & mudah dibaca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <?!= include('Stylesheet'); ?>
+</head>
+<body>
+
+  <!-- BAR IDENTITAS SISWA (Muncul setelah tombol MULAI ditekan) -->
+  <header id="top-bar" class="top-bar hidden">
+    <div class="brand-mini" onclick="navigasiKe('halaman-menu')">
+      <span class="badge-icon">🎨</span>
+      <span>Asik Berkolase</span>
+    </div>
+    <div class="student-pill" id="display-identitas">
+      👤 Siswa Kelas 4
+    </div>
+    <button class="btn-nav-home" onclick="navigasiKe('halaman-menu')">🏠 Menu Utama</button>
+  </header>
+
+  <main class="app-container">
+
+    <!-- ==================== 1. HALAMAN PEMBUKA ==================== -->
+    <section id="halaman-pembuka" class="screen active">
+      <div class="hero-card">
+        <div class="badge-kurikulum">Seni Rupa • Kelas 4 SD • Kurikulum Merdeka</div>
+        <h1 class="hero-title">ASIK BERKOLASE DENGAN BAHAN ALAMI</h1>
+        <p class="hero-subtitle">Belajar berkarya seni rupa dari daun kering, biji-bijian, dan keindahan alam di sekitar kita!</p>
+
+        <!-- Ilustrasi SVG Ramah Anak -->
+        <div class="hero-illustration">
+          <svg viewBox="0 0 320 170" width="280" height="150" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="300" height="150" rx="24" fill="#EFF6FF" stroke="#3B82F6" stroke-width="4"/>
+            <!-- Matahari -->
+            <circle cx="55" cy="48" r="20" fill="#FACC15"/>
+            <!-- Pola Kupu-kupu Kolase -->
+            <ellipse cx="135" cy="75" rx="28" ry="20" fill="#10B981" transform="rotate(-20 135 75)"/>
+            <ellipse cx="185" cy="75" rx="28" ry="20" fill="#10B981" transform="rotate(20 185 75)"/>
+            <ellipse cx="140" cy="108" rx="20" ry="15" fill="#F59E0B" transform="rotate(15 140 108)"/>
+            <ellipse cx="180" cy="108" rx="20" ry="15" fill="#F59E0B" transform="rotate(-15 180 108)"/>
+            <!-- Biji-bijian hiasan di sayap -->
+            <circle cx="132" cy="72" r="4" fill="#FEF08A"/>
+            <circle cx="188" cy="72" r="4" fill="#FEF08A"/>
+            <circle cx="140" cy="108" r="3.5" fill="#FFFFFF"/>
+            <circle cx="180" cy="108" r="3.5" fill="#FFFFFF"/>
+            <!-- Badan kupu-kupu -->
+            <rect x="156" y="58" width="8" height="65" rx="4" fill="#78350F"/>
+            <!-- Daun hiasan bawah -->
+            <path d="M50 140 Q90 115 120 140 Q90 155 50 140 Z" fill="#22C55E"/>
+            <path d="M200 140 Q235 115 270 140 Q235 155 200 140 Z" fill="#22C55E"/>
+          </svg>
+        </div>
+
+        <!-- Form Input Identitas Siswa -->
+        <div class="identity-box">
+          <h3>Isi Data Dirimu Dulu Yuk!</h3>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="input-nama">Nama Lengkap Siswa</label>
+              <input type="text" id="input-nama" placeholder="Contoh: Budi Santoso" autocomplete="off">
+            </div>
+            <div class="input-group">
+              <label for="input-kelas">Kelas</label>
+              <select id="input-kelas">
+                <option value="4A">Kelas 4A</option>
+                <option value="4B">Kelas 4B</option>
+                <option value="4C">Kelas 4C</option>
+                <option value="4D">Kelas 4D</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-xl pulse-anim" onclick="mulaiBelajar()">
+          🚀 MULAI BELAJAR SEKARANG
+        </button>
+
+        <div class="teacher-entry">
+          <button class="btn-link-guru" onclick="bukaDashboardGuru()">
+            👩‍🏫 Masuk Halaman Guru (Lihat Rekap Nilai)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MENU UTAMA (DASHBOARD SISWA) ==================== -->
+    <section id="halaman-menu" class="screen">
+      <div class="section-header">
+        <h2>Halo, <span id="sapaan-nama">Anak Hebat</span>! Mau Belajar Apa Hari Ini?</h2>
+        <p>Pilih tombol menu di bawah ini secara berurutan ya!</p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card card-blue" onclick="navigasiKe('halaman-petunjuk')">
+          <span class="menu-emoji">🧭</span>
+          <h3>1. Petunjuk & Tujuan</h3>
+          <p>Cara menggunakan aplikasi & tujuan belajar</p>
+        </button>
+
+        <button class="menu-card card-green" onclick="navigasiKe('halaman-materi')">
+          <span class="menu-emoji">📚</span>
+          <h3>2. Materi Kolase</h3>
+          <p>Pengertian, bahan alami, alat, langkah & contoh</p>
+        </button>
+
+        <button class="menu-card card-yellow" onclick="navigasiKe('halaman-video')">
+          <span class="menu-emoji">🎬</span>
+          <h3>3. Video Belajar</h3>
+          <p>Tonton cara membuat kolase seru</p>
+        </button>
+
+        <button class="menu-card card-blue" onclick="mulaiGame()">
+          <span class="menu-emoji">🎮</span>
+          <h3>4. Game Cocok Gambar</h3>
+          <p>Permainan mencocokkan bahan alami</p>
+        </button>
+
+        <button class="menu-card card-green" onclick="mulaiKuis()">
+          <span class="menu-emoji">📝</span>
+          <h3>5. Kuis Interaktif (10 Soal)</h3>
+          <p>Uji pemahamanmu & dapatkan skor 0–100</p>
+        </button>
+
+        <button class="menu-card card-yellow" onclick="navigasiKe('halaman-praktik')">
+          <span class="menu-emoji">✂️</span>
+          <h3>6. Tugas Praktik & Refleksi</h3>
+          <p>Rencana karya kolase, refleksi & cetak laporan</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PETUNJUK & TUJUAN PEMBELAJARAN ==================== -->
+    <section id="halaman-petunjuk" class="screen">
+      <div class="content-box">
+        <h2>🧭 Petunjuk Penggunaan & Tujuan Pembelajaran</h2>
+        
+        <div class="info-banner banner-blue">
+          <h3>🎯 Capaian & Tujuan Pembelajaran</h3>
+          <p><strong>Capaian Pembelajaran:</strong> Peserta didik memahami cara membuat kolase dari bahan alami.</p>
+          <ol class="styled-list">
+            <li>Menjelaskan pengertian kolase dengan bahasa sederhana.</li>
+            <li>Mengenali berbagai bahan alami untuk membuat kolase.</li>
+            <li>Menyebutkan alat dan bahan yang diperlukan.</li>
+            <li>Menjelaskan langkah-langkah membuat kolase secara urut.</li>
+            <li>Membuat karya kolase sederhana menggunakan bahan alami.</li>
+          </ol>
+        </div>
+
+        <div class="info-banner banner-green">
+          <h3>📱 Cara Menggunakan Aplikasi Ini</h3>
+          <ul class="styled-list">
+            <li><strong>Langkah 1:</strong> Baca seluruh bagian di menu <strong>Materi Kolase</strong>.</li>
+            <li><strong>Langkah 2:</strong> Tonton video tutorial pada menu <strong>Video Belajar</strong>.</li>
+            <li><strong>Langkah 3:</strong> Bermainlah di menu <strong>Game Cocok Gambar</strong> agar makin hafal jenis bahan alami.</li>
+            <li><strong>Langkah 4:</strong> Kerjakan <strong>10 Soal Kuis Interaktif</strong> dan kirim nilaimu ke guru.</li>
+            <li><strong>Langkah 5:</strong> Isi <strong>Tugas Praktik & Refleksi</strong>, lalu cetak laporan belajarmu!</li>
+          </ul>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn-secondary" onclick="navigasiKe('halaman-menu')">⬅️ Kembali</button>
+          <button class="btn-primary" onclick="navigasiKe('halaman-materi')">Lanjut ke Materi 📚 ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MATERI PEMBELAJARAN INTERAKTIF ==================== -->
+    <section id="halaman-materi" class="screen">
+      <div class="content-box">
+        <h2>📚 Materi Pembelajaran: Kolase Bahan Alami</h2>
+
+        <!-- Tab Navigasi Sub-Materi -->
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="bukaTabMateri('tab-pengertian', this)">1. Pengertian</button>
+          <button class="tab-btn" onclick="bukaTabMateri('tab-bahan', this)">2. Bahan Alami</button>
+          <button class="tab-btn" onclick="bukaTabMateri('tab-alat', this)">3. Alat & Bahan</button>
+          <button class="tab-btn" onclick="bukaTabMateri('tab-langkah', this)">4. Langkah Kerja</button>
+          <button class="tab-btn" onclick="bukaTabMateri('tab-contoh', this)">5. Contoh Karya</button>
+        </div>
+
+        <!-- TAB 1: PENGERTIAN -->
+        <div id="tab-pengertian" class="tab-panel active">
+          <div class="highlight-card">
+            <h3>Apa Itu Kolase?</h3>
+            <p class="big-text">
+              <strong>Kolase</strong> adalah karya seni rupa dua dimensi yang dibuat dengan cara <strong>menempelkan berbagai macam bahan</strong> pada permukaan gambar atau pola hingga membentuk gambar yang indah.
+            </p>
+            <div class="example-callout">
+              💡 <strong>Contoh Sederhana:</strong> Bayangkan kamu menggambar seekor kupu-kupu di kertas, lalu sayapnya tidak diwarnai dengan krayon, melainkan ditempeli <strong>daun kering</strong> dan <strong>biji kacang hijau</strong>. Itulah yang disebut kolase!
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MENGENAL 8 BAHAN ALAMI -->
+        <div id="tab-bahan" class="tab-panel">
+          <p class="tab-intro">Bahan alami adalah bahan yang berasal langsung dari alam sekitar kita. Klik kartu di bawah untuk melihat penjelasannya!</p>
+          <div class="cards-grid-4" id="container-bahan-alami">
+            <!-- Diisi otomatis oleh JavaScript beserta ilustrasi SVG -->
+          </div>
+        </div>
+
+        <!-- TAB 3: ALAT DAN BAHAN -->
+        <div id="tab-alat" class="tab-panel">
+          <p class="tab-intro">Siapkan 5 alat dan bahan utama ini sebelum mulai membuat kolase:</p>
+          <div class="cards-grid-3" id="container-alat-bahan">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+
+        <!-- TAB 4: LANGKAH-LANGKAH MEMBUAT KOLASE -->
+        <div id="tab-langkah" class="tab-panel">
+          <p class="tab-intro">Ikuti 7 langkah berurutan berikut agar karya kolasemu rapi dan indah:</p>
+          <div class="steps-container" id="container-langkah">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+
+        <!-- TAB 5: CONTOH KARYA KOLASE -->
+        <div id="tab-contoh" class="tab-panel">
+          <p class="tab-intro">Berikut 5 inspirasi bentuk karya kolase bahan alami yang bisa kamu buat:</p>
+          <div class="cards-grid-3" id="container-contoh-karya">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn-secondary" onclick="navigasiKe('halaman-menu')">⬅️ Menu Utama</button>
+          <button class="btn-primary" onclick="navigasiKe('halaman-video')">Lanjut ke Video 🎬 ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. VIDEO PEMBELAJARAN YOUTUBE ==================== -->
+    <section id="halaman-video" class="screen">
+      <div class="content-box">
+        <h2>🎬 Video Pembelajaran Kolase</h2>
+        <p>Tonton video cara membuat kolase dari bahan alami berikut ini dengan saksama.</p>
+
+        <!-- Kotak Ganti Link YouTube (Bisa digunakan Guru/Siswa) -->
+        <div class="youtube-customizer">
+          <label for="input-yt-url">🔗 Tautan Video YouTube (Guru dapat mengganti link di sini):</label>
+          <div class="yt-input-row">
+            <input type="text" id="input-yt-url" value="https://www.youtube.com/watch?v=9bZkp7q19f0" placeholder="Tempel link YouTube di sini...">
+            <button class="btn-small-blue" onclick="muatVideoYouTube()">Muat Video</button>
+          </div>
+        </div>
+
+        <div class="video-wrapper">
+          <iframe id="youtube-frame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Pembelajaran Kolase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <p class="caption-note">*Catatan untuk Guru: Tempel tautan video tutorial kolase YouTube pilihan Anda pada kolom di atas, lalu klik <strong>Muat Video</strong>.</p>
+
+        <div class="action-footer">
+          <button class="btn-secondary" onclick="navigasiKe('halaman-materi')">⬅️ Materi</button>
+          <button class="btn-primary" onclick="mulaiGame()">Main Game Cocok Gambar 🎮 ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. GAME MENCOCOKKAN BAHAN ALAMI ==================== -->
+    <section id="halaman-game" class="screen">
+      <div class="content-box">
+        <div class="game-header">
+          <h2>🎮 Game Cocok Gambar Bahan Alami</h2>
+          <div class="game-score-badge">Cocok: <span id="game-matched-count">0</span> / 6</div>
+        </div>
+        <p>Klik <strong>1 Kartu Gambar</strong> di sebelah kiri, lalu klik <strong>1 Kartu Nama</strong> yang sesuai di sebelah kanan!</p>
+
+        <div id="game-feedback" class="feedback-toast hidden"></div>
+
+        <div class="matching-board">
+          <div class="matching-col" id="game-col-gambar"></div>
+          <div class="matching-col" id="game-col-nama"></div>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn-secondary" onclick="mulaiGame()">🔄 Ulangi Permainan</button>
+          <button class="btn-primary" onclick="mulaiKuis()">Lanjut ke Kuis 10 Soal 📝 ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. KUIS INTERAKTIF 10 SOAL ==================== -->
+    <section id="halaman-kuis" class="screen">
+      <div class="content-box">
+        <div class="quiz-top-meta">
+          <h2>📝 Kuis Interaktif (10 Soal)</h2>
+          <span class="quiz-progress" id="quiz-progress-text">Soal 1 dari 10</span>
+        </div>
+
+        <!-- Area Soal -->
+        <div id="quiz-area">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="quiz-progress-bar" style="width: 10%;"></div>
+          </div>
+
+          <div class="question-card">
+            <h3 id="quiz-question-text">Memuat soal...</h3>
+            <div id="quiz-options-list" class="options-grid"></div>
+          </div>
+
+          <!-- Umpan Balik Langsung Benar / Salah -->
+          <div id="quiz-instant-feedback" class="instant-feedback hidden"></div>
+
+          <div class="quiz-controls">
+            <button id="btn-next-question" class="btn-primary hidden" onclick="soalBerikutnya()">
+              Soal Berikutnya ➡️
+            </button>
+          </div>
+        </div>
+
+        <!-- Area Hasil Kuis (Muncul setelah 10 soal selesai) -->
+        <div id="quiz-result-area" class="result-card hidden">
+          <div class="trophy-icon">🏆</div>
+          <h3>Selamat! Kamu Telah Menyelesaikan Kuis!</h3>
+          <div class="score-circle">
+            <span id="final-score-number">0</span>
+            <small>Nilai Akhir</small>
+          </div>
+          <p id="final-score-detail">Jawaban Benar: 0 dari 10 soal</p>
+          <p id="final-score-message" class="encouragement-text"></p>
+
+          <div class="save-status-box" id="save-status-box">
+            ⏳ Sedang menyimpan nilai ke Google Spreadsheet...
+          </div>
+
+          <div class="action-footer">
+            <button class="btn-secondary" onclick="mulaiKuis()">🔄 Ulangi Kuis</button>
+            <button class="btn-primary" onclick="navigasiKe('halaman-praktik')">Isi Refleksi & Tugas Praktik ✂️ ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. TUGAS PRAKTIK, REFLEKSI & LAPORAN ==================== -->
+    <section id="halaman-praktik" class="screen">
+      <div class="content-box">
+        <h2>✂️ Tugas Praktik Kolase & Refleksi Siswa</h2>
+
+        <!-- Tugas Praktik -->
+        <div class="form-section card-outline-green">
+          <h3>🎨 Bagian A: Tugas Praktik Membuat Karya Kolase</h3>
+          <p>Buatlah sebuah karya kolase sederhana di kertas gambar menggunakan bahan alami di sekitarmu, lalu isi laporan karyamu di bawah ini:</p>
+
+          <div class="form-group">
+            <label for="praktik-tema">1. Tema / Bentuk Pola Kolase yang Kamu Buat:</label>
+            <select id="praktik-tema">
+              <option value="Kupu-kupu">🦋 Kupu-kupu</option>
+              <option value="Bunga">🌸 Bunga</option>
+              <option value="Pohon">🌳 Pohon</option>
+              <option value="Ikan">🐟 Ikan</option>
+              <option value="Rumah">🏠 Rumah</option>
+              <option value="Bentuk Lainnya">✨ Bentuk Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="praktik-bahan">2. Bahan Alami Apa Saja yang Kamu Gunakan?</label>
+            <input type="text" id="praktik-bahan" placeholder="Contoh: Daun kering, biji kacang hijau, dan beras">
+          </div>
+
+          <div class="form-group">
+            <label for="praktik-status">3. Status Pengerjaan Karya Praktik:</label>
+            <select id="praktik-status">
+              <option value="Sudah Selesai & Dikumpulkan ke Guru">✅ Sudah Selesai & Dikumpulkan ke Guru</option>
+              <option value="Sedang Dikerjakan">⏳ Sedang Dikerjakan</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Refleksi Siswa -->
+        <div class="form-section card-outline-blue">
+          <h3>💭 Bagian B: Refleksi Belajar Hari Ini</h3>
+
+          <div class="form-group">
+            <label>1. Bagaimana perasaanmu setelah belajar membuat kolase?</label>
+            <div class="emoji-radio-group">
+              <label class="emoji-choice">
+                <input type="radio" name="refleksi-perasaan" value="Sangat Senang & Seru" checked>
+                <span>😄 Sangat Senang</span>
+              </label>
+              <label class="emoji-choice">
+                <input type="radio" name="refleksi-perasaan" value="Cukup Paham">
+                <span>🙂 Cukup Paham</span>
+              </label>
+              <label class="emoji-choice">
+                <input type="radio" name="refleksi-perasaan" value="Masih Perlu Bantuan">
+                <span>🤔 Perlu Bantuan</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="refleksi-pelajaran">2. Tuliskan 1 hal baru yang kamu pelajari hari ini:</label>
+            <textarea id="refleksi-pelajaran" rows="3" placeholder="Contoh: Saya jadi tahu kulit telur dan daun kering bisa dijadikan karya seni yang indah..."></textarea>
+          </div>
+        </div>
+
+        <!-- Tombol Simpan & Cetak Google Docs -->
+        <div class="report-actions">
+          <button class="btn-primary btn-lg" onclick="kirimLengkapDanBuatDocs()">
+            📄 Simpan Lengkap & Buat Laporan Google Docs
+          </button>
+          <button class="btn-yellow btn-lg" onclick="window.print()">
+            🖨️ Cetak Halaman Ini (Print / PDF)
+          </button>
+        </div>
+
+        <div id="docs-result-banner" class="docs-banner hidden"></div>
+
+        <div class="action-footer">
+          <button class="btn-secondary" onclick="navigasiKe('halaman-menu')">🏠 Kembali ke Menu Utama</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. HALAMAN DASHBOARD GURU ==================== -->
+    <section id="halaman-guru" class="screen">
+      <div class="content-box">
+        <div class="guru-header">
+          <div>
+            <h2>👩‍🏫 Halaman Hasil Belajar Siswa (Khusus Guru)</h2>
+            <p>Rekap otomatis nilai kuis, refleksi, dan tautan laporan Google Docs siswa.</p>
+          </div>
+          <div class="guru-btns">
+            <a id="link-spreadsheet-guru" href="#" target="_blank" class="btn-small-green hidden">📊 Buka Google Spreadsheet</a>
+            <button class="btn-small-blue" onclick="muatDataGuru()">🔄 Segarkan Data</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="guru-table">
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>Nilai</th>
+                <th>Benar</th>
+                <th>Refleksi</th>
+                <th>Status Praktik</th>
+                <th>Laporan Docs</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-data-guru">
+              <tr><td colspan="8" style="text-align:center;">Memuat data dari Google Spreadsheet...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="action-footer">
+          <button class="btn-secondary" onclick="navigasiKe('halaman-pembuka')">⬅️ Kembali ke Halaman Awal</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <?!= include('JavaScript'); ?>
+</body>
+</html>
